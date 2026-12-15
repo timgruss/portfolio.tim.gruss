@@ -1,0 +1,280 @@
+/* ==========================================================
+   STIL DER SEITE
+   Hier kannst du Farben, Schrift und Abstände ändern.
+   Die wichtigsten Einstellungen stehen direkt hier oben.
+   ========================================================== */
+
+:root {
+  --hintergrund: #ffffff;   /* Hintergrundfarbe der Seite */
+  --text: #1a1a1a;          /* Textfarbe */
+  --grau: #7a7770;          /* Nebentexte, z. B. Jahr oder Status */
+  --linie: #e2e0db;         /* feine Trennlinien */
+  --breite: 1800px;         /* maximale Breite des Inhalts */
+  --rand: 32px;             /* Abstand links und rechts */
+  --schrift: "Avenir Next", Avenir, "Avenir Next LT Pro", "Nunito Sans", "Century Gothic", "Segoe UI", sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--hintergrund);
+  color: var(--text);
+  font-family: var(--schrift);
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+a { color: inherit; text-decoration: none; }
+a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+img { display: block; max-width: 100%; height: auto; }
+
+/* ---------- Kopfzeile ---------- */
+
+.kopf {
+  max-width: var(--breite);
+  margin: 0 auto;
+  padding: 28px var(--rand);
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 24px;
+}
+
+.kopf .name {
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+
+.kopf nav { display: flex; gap: 28px; font-size: 15px; }
+.kopf nav a[aria-current="page"] { text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------- Inhalt allgemein ---------- */
+
+main {
+  max-width: var(--breite);
+  margin: 0 auto;
+  padding: 8px var(--rand) 80px;
+}
+
+/* ---------- Startseite: Mosaik-Kacheln ---------- */
+/* Jede Kachel zeigt die Anordnung der Bilder des Projekts
+   in einer einzigen Farbe (Hauptfarbe des Projekts). */
+
+.kacheln {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 44px 28px;
+}
+
+.kachel { display: block; }
+.kachel:hover { text-decoration: none; }
+
+.karte {
+  position: relative;
+  aspect-ratio: 3 / 2;
+  transition: opacity 0.25s ease;
+}
+
+.karte svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.kachel:hover .karte { opacity: 0.75; }
+
+.kachel .titel {
+  margin: 12px 0 0;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.kachel .zeile {
+  margin: 2px 0 0;
+  font-size: 14px;
+  color: var(--grau);
+}
+
+/* ---------- Projektseite: Mosaik ---------- */
+/* 12 Spalten. Texte und Bilder stehen oben bündig nebeneinander,
+   die Platzierung steht direkt in der HTML-Datei (grid-column / grid-row). */
+
+.mosaik {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 1.6%;
+  row-gap: 28px;
+  align-items: start;
+}
+
+.mosaik figure { margin: 0; }
+
+/* Zeichnungen im gleichen Maßstab nebeneinander, unten bündig (Beschriftungen auf einer Linie) */
+.zelle.ma { display: flex; align-items: flex-end; }
+.zelle.ma figure { flex: 0 0 auto; }
+.zelle.ma .ma-stapel { flex: 0 0 auto; display: grid; row-gap: 20px; align-content: end; }
+.zelle.ma .ma-stapel figure { flex: none; }
+
+/* Mehrere Bilder untereinander in einer Zelle */
+.stapel { display: grid; row-gap: 28px; align-content: start; }
+
+.mosaik figure img {
+  width: 100%;
+  height: auto;
+  cursor: zoom-in;
+}
+
+.zelle.info h1 {
+  margin: 0 0 14px;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.angaben { margin: 0; font-size: 14px; line-height: 1.5; }
+.angaben dt { display: inline; color: var(--grau); }
+.angaben dt::after { content: ": "; }
+.angaben dd { display: inline; margin: 0; }
+.angaben dd::after { content: ""; display: block; }
+
+.zelle.text { font-size: 14px; line-height: 1.55; }
+.zelle.text p { margin: 0 0 1em; }
+
+.blaettern {
+  margin-top: 64px;
+  padding-top: 20px;
+  border-top: 1px solid var(--linie);
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 15px;
+}
+
+/* ---------- Projektseite im Querformat (seitlich scrollen) ---------- */
+/* Bilder stehen in Spalten von links nach rechts, alle Spalten sind gleich hoch.
+   Mit der Maus: Mausrad oder Umschalt + Mausrad, am Handy: seitlich wischen. */
+
+.quer {
+  --hoehe: clamp(460px, calc(100vh - 190px), 820px);
+  --luecke: 20px;
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+  overflow-x: auto;
+  padding-bottom: 20px;
+  margin-right: calc(50% - 50vw);
+  scrollbar-width: thin;
+}
+
+.quer .spalte { flex: 0 0 auto; display: grid; row-gap: var(--luecke); align-content: start; }
+.quer figure { margin: 0; }
+.quer figure img { width: 100%; height: auto; cursor: zoom-in; }
+
+.quer .info-spalte { width: 210px; }
+.quer .info-spalte h1 { margin: 0 0 14px; font-size: 15px; font-weight: 500; line-height: 1.3; }
+.quer .text-spalte { width: 540px; display: block; font-size: 14px; line-height: 1.55; }
+.quer .text-spalte p { margin: 0 0 1em; }
+
+@media (max-width: 900px) {
+  .quer { flex-direction: column; overflow: visible; margin-right: 0; gap: 20px; }
+  .quer .spalte, .quer .info-spalte, .quer .text-spalte { width: 100% !important; }
+}
+
+/* ---------- Großansicht (Klick auf ein Bild) ---------- */
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: rgba(255, 255, 255, 0.97);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  cursor: zoom-out;
+}
+
+.lightbox[hidden] { display: none; }
+
+.lightbox img {
+  max-width: 96vw;
+  max-height: calc(100vh - 96px);
+  object-fit: contain;
+}
+
+.lightbox p { margin: 14px 0 0; font-size: 14px; color: var(--grau); }
+
+/* ---------- Textseiten (Info, Impressum, Datenschutz) ---------- */
+
+.text { max-width: 660px; }
+.text h1 { margin: 24px 0 24px; font-size: 34px; font-weight: 500; line-height: 1.2; }
+.text h2 { margin: 40px 0 10px; font-size: 18px; font-weight: 500; }
+.text p { margin: 0 0 1.1em; }
+
+.liste { list-style: none; margin: 0 0 1.4em; padding: 0; }
+.liste li {
+  display: grid;
+  grid-template-columns: 170px 1fr;
+  gap: 16px;
+  padding: 8px 0;
+  border-top: 1px solid var(--linie);
+}
+.liste li:last-child { border-bottom: 1px solid var(--linie); }
+.liste .jahr { color: var(--grau); }
+
+/* ---------- Fußzeile ---------- */
+
+.fuss {
+  max-width: var(--breite);
+  margin: 0 auto;
+  padding: 28px var(--rand) 48px;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  font-size: 14px;
+  color: var(--grau);
+  border-top: 1px solid var(--linie);
+}
+
+.fuss nav { display: flex; gap: 20px; }
+
+/* ---------- Kleinere Bildschirme ---------- */
+
+@media (max-width: 1100px) {
+  .kacheln { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* Tablet und Handy: Mosaik wird zu zwei Spalten, breite Streifen über die ganze Breite */
+@media (max-width: 900px) {
+  :root { --rand: 20px; }
+  .kacheln { grid-template-columns: repeat(2, 1fr); gap: 32px 20px; }
+  .mosaik { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 16px; row-gap: 20px; }
+  .mosaik > * { grid-column: auto !important; grid-row: auto !important; }
+  .mosaik > .zelle.text,
+  .mosaik > .zelle.info,
+  .mosaik > .zelle.stapel,
+  .mosaik > .breit { grid-column: 1 / -1 !important; }
+  .stapel { row-gap: 20px; }
+  .mosaik > .zelle.ma { grid-column: 1 / -1 !important; display: grid; grid-template-columns: 1fr; gap: 20px !important; }
+  .zelle.ma figure, .zelle.ma .ma-stapel { width: auto !important; }
+  .liste li { grid-template-columns: 1fr; gap: 0; }
+}
+
+@media (max-width: 520px) {
+  .mosaik { grid-template-columns: 1fr; }
+  .mosaik > * { grid-column: 1 / -1 !important; }
+  .text h1 { font-size: 28px; }
+}
